@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lab-devops-app
+  labels:
+    app: lab-devops-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: lab-devops-app
+  template:
+    metadata:
+      labels:
+        app: lab-devops-app
+    spec:
+      containers:
+        - name: lab-devops-app
+          image: lab-devops-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lab-devops-app
+spec:
+  selector:
+    app: lab-devops-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3000
+  type: ClusterIP
